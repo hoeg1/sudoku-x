@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="./src/gui.js"></script>
+    <link rel="stylesheet" href="./src/style.css">
+    <title>Sudoku X</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1 id="tit_txt">数独Ｘ</h1>
+      <table class="sudoku">
+        <tbody>
+          <tr>
+            <td data-pos="0" id="cell_0" class="n1"></td>
+            <td data-pos="1" id="cell_1" class="n0"></td>
+            <td data-pos="2" id="cell_2" class="n0"></td>
+            <td data-pos="3" id="cell_3" class="n0"></td>
+            <td data-pos="4" id="cell_4" class="n0"></td>
+            <td data-pos="5" id="cell_5" class="n0"></td>
+            <td data-pos="6" id="cell_6" class="n0"></td>
+            <td data-pos="7" id="cell_7" class="n0"></td>
+            <td data-pos="8" id="cell_8" class="n8 user"></td>
+          </tr>
+          <tr>
+            <td data-pos="9"  id="cell_9"  class="n0"></td>
+            <td data-pos="10" id="cell_10" class="n2"></td>
+            <td data-pos="11" id="cell_11" class="n0"></td>
+            <td data-pos="12" id="cell_12" class="n0"></td>
+            <td data-pos="13" id="cell_13" class="n0"></td>
+            <td data-pos="14" id="cell_14" class="n0"></td>
+            <td data-pos="15" id="cell_15" class="n0"></td>
+            <td data-pos="16" id="cell_16" class="n6 user"></td>
+            <td data-pos="17" id="cell_17" class="n0"></td>
+          </tr>
+          <tr>
+            <td data-pos="18" id="cell_18" class="n0"></td>
+            <td data-pos="19" id="cell_19" class="n0"></td>
+            <td data-pos="20" id="cell_20" class="n3"></td>
+            <td data-pos="21" id="cell_21" class="n0"></td>
+            <td data-pos="22" id="cell_22" class="n0"></td>
+            <td data-pos="23" id="cell_23" class="n0"></td>
+            <td data-pos="24" id="cell_24" class="n4 user"></td>
+            <td data-pos="25" id="cell_25" class="n0"></td>
+            <td data-pos="26" id="cell_26" class="n0"></td>
+          </tr>
+          <tr>
+            <td data-pos="27" id="cell_27" class="n0"></td>
+            <td data-pos="28" id="cell_28" class="n0"></td>
+            <td data-pos="29" id="cell_29" class="n0"></td>
+            <td data-pos="30" id="cell_30" class="n4 xybox"></td>
+            <td data-pos="31" id="cell_31" class="n0"></td>
+            <td data-pos="32" id="cell_32" class="n1 user"></td>
+            <td data-pos="33" id="cell_33" class="n0"></td>
+            <td data-pos="34" id="cell_34" class="n0"></td>
+            <td data-pos="35" id="cell_35" class="n0"></td>
+          </tr>
+          <tr>
+            <td data-pos="36" id="cell_36" class="n0"></td>
+            <td data-pos="37" id="cell_37" class="n0"></td>
+            <td data-pos="38" id="cell_38" class="n0"></td>
+            <td data-pos="39" id="cell_39" class="n0"></td>
+            <td data-pos="40" id="cell_40" class="n5 warn"></td>
+            <td data-pos="41" id="cell_41" class="n0"></td>
+            <td data-pos="42" id="cell_42" class="n0"></td>
+            <td data-pos="43" id="cell_43" class="n0"></td>
+            <td data-pos="44" id="cell_44" class="n0"></td>
+          </tr>
+          <tr>
+            <td data-pos="45" id="cell_45" class="n0"></td>
+            <td data-pos="46" id="cell_46" class="n0"></td>
+            <td data-pos="47" id="cell_47" class="n0"></td>
+            <td data-pos="48" id="cell_48" class="n3 user"></td>
+            <td data-pos="49" id="cell_49" class="n0"></td>
+            <td data-pos="50" id="cell_50" class="n6 xybox"></td>
+            <td data-pos="51" id="cell_51" class="n0"></td>
+            <td data-pos="52" id="cell_52" class="n0"></td>
+            <td data-pos="53" id="cell_53" class="n0"></td>
+          </tr>
+          <tr>
+            <td data-pos="54" id="cell_54" class="n0"></td>
+            <td data-pos="55" id="cell_55" class="n0"></td>
+            <td data-pos="56" id="cell_56" class="n2 user"></td>
+            <td data-pos="57" id="cell_57" class="n0"></td>
+            <td data-pos="58" id="cell_58" class="n0"></td>
+            <td data-pos="59" id="cell_59" class="n0"></td>
+            <td data-pos="60" id="cell_60" class="n7"></td>
+            <td data-pos="61" id="cell_61" class="n0"></td>
+            <td data-pos="62" id="cell_62" class="n0"></td>
+          </tr>
+          <tr>
+            <td data-pos="63" id="cell_63" class="n0"></td>
+            <td data-pos="64" id="cell_64" class="n9 user"></td>
+            <td data-pos="65" id="cell_65" class="n0"></td>
+            <td data-pos="66" id="cell_66" class="n0"></td>
+            <td data-pos="67" id="cell_67" class="n0"></td>
+            <td data-pos="68" id="cell_68" class="n0"></td>
+            <td data-pos="69" id="cell_69" class="n0"></td>
+            <td data-pos="70" id="cell_70" class="n8"></td>
+            <td data-pos="71" id="cell_71" class="n0"></td>
+          </tr>
+          <tr>
+            <td data-pos="72" id="cell_72" class="n7 user"></td>
+            <td data-pos="73" id="cell_73" class="n0"></td>
+            <td data-pos="74" id="cell_74" class="n0"></td>
+            <td data-pos="75" id="cell_75" class="n0"></td>
+            <td data-pos="76" id="cell_76" class="n0"></td>
+            <td data-pos="77" id="cell_77" class="n0"></td>
+            <td data-pos="78" id="cell_78" class="n0"></td>
+            <td data-pos="79" id="cell_79" class="n0"></td>
+            <td data-pos="80" id="cell_80" class="n9"></td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="toolbox">
+        <tbody>
+          <tr>
+            <td id="tool_1" class="n1"></td>
+            <td id="tool_2" class="n2"></td>
+            <td id="tool_3" class="n3"></td>
+            <td id="tool_4" class="n4"></td>
+            <td id="tool_5" class="n5"></td>
+            <td id="tool_6" class="n6"></td>
+            <td id="tool_7" class="n7"></td>
+            <td id="tool_8" class="n8"></td>
+            <td id="tool_9" class="n9"></td>
+          </tr>
+          <tr>
+            <td id="tool_0" class="n_ tool-sel"></td>
+            <td class="text-area" colspan="7">
+              <span id="txt_area">00:00</span>
+              <span id="init-form">
+                <input type="checkbox" id="use_cross" checked>
+                <label for="use_cross">cross</label>
+                <input type="checkbox" id="use_slim" checked>
+                <label for="use_slim">diff</label>
+                <select id="opt_low">
+                  <option value="1">once</option>
+                  <option value="10" selected>1/10</option>
+                  <option value="25">1/25</option>
+                  <option value="50">1/50</option>
+                </select>
+              </span>
+            </td>
+            <td id="pause_but" class="mode-start"></td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="link_here"></p>
+      <div class="rulebook">
+        <h2>■ これはなに？</h2>
+        <p>　ただの Number-Place アプリですが、ナナメのライン（袈裟懸けと逆袈裟）についても１〜９の数字がひとつずつ入る問題を作ることができます。</p>
+        <ul>
+          <li><p>▶️ボタンで問題を自動生成します。</p>
+            <p>URL から読み込んだ場合はこのボタンでスタートします（後述）。</p></li>
+          <li><p>cross のチェックボックスを有効にするとナナメのラインにも１〜９の数字がひとつだけ入る問題が自動生成されます。オフにするとごく普通の数独になります。</p>
+            <p>クロスのルールを有効にして始めたときは見出しが「<b>数独Ｘ</b>」になります。無効のときはＸなしの「数独」になります。ルールが全然違うので、自分が遊んでいる問題がどちらだったか忘れたときは見出しを確認してください。</p></li>
+          <li><p>diff のチェックボックスを有効にすると通常よりヒント数が減ります。より難しい問題を出力するということです。</p></li>
+          <li><p>分数が書かれたプルダウンリストは上記のルールで分母の数だけ問題を作り、そのうちヒント数が一番少なかった問題を表示します。分母が多いと計算に数秒かかることがあります。once は候補をひとつしか作らないので、（確率的に）問題が簡単になります。</p></li>
+        </ul>
+        <p>&nbsp;</p>
+        <h3>■ 操作方法</h3>
+        <p>　書き込みたい数字をパズル下部から選び（選んだ数字が紫に変わります）、パズル画面の書き込みたい位置をクリックします。このとき、ヒントの数字やあなたがこれまでに書き込んだ数字と矛盾する書き込みは無効で、記入されません。かわりに矛盾する数字が赤くハイライトされます。なお、ある数字が９つ書き込まれたらその数字は選択不可能になります（消せば戻ります）。</p>
+        <p>　"_" ボタンは書き込みを消去します。<small>※最初に表示されていたヒントの数字は消せません。</small>ついでに選択したマス目への利きを表示します。</p>
+        <p>　⏸ ボタンはタイマーを一時停止 or 再開します。</p>
+        <p>&nbsp;</p>
+        <h3>■ 問題の再現</h3>
+        <p>　問題を作るたび問題下部にリンクが生成されます。パズルは再現性のある擬似乱数から生成されているので、リンクURLを取っておけば同じ問題にいつでも挑戦できます。リンクをクリックするとページ移動はせずクリップボードにURLをコピーします。</p>
+        <ul>
+          <li><a href="./?seed=368b7e8&low=10&ver=0&flag=s">サンプル１「普通の数独」※見出しに注目</a></li>
+          <li><a href="./?seed=144d7c2&low=10&flag=cs&ver=0">サンプル２「ビーカー」</a></li>
+          <li><a href="./?seed=34eb057&low=10&ver=0&flag=cs">サンプル３「落雷」</a></li>
+          <li><a href="./?seed=634156D&ver=0&flag=cs">サンプル３「良問」</a></li>
+        </ul>
+        <p>　このアプリはＴＵＩでもプレイできます。シード値等はデバッグ情報に出力されているので、node.js をインストールした上で次のようにすればブラウザと同じ問題をローカルでも遊べます。</p>
+        <p>例: $ node tui.js -l10 -cds 0x144d7c2</p>
+        <p>&nbsp;</p>
+        <p style="text-align:center"><a href="./">問題情報のない画面に戻りたいならこちらをクリック</a></p>
+        <p>&nbsp;</p>
+        <p>&nbsp;</p>
+      </div>
+    </div>
+  </body>
+</html>
+
